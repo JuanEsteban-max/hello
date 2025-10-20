@@ -1,0 +1,32 @@
+document.addEventListener('DOMContentLoaded', () => {
+    const pantalla = document.getElementById('pantalla');
+    const botones = document.querySelectorAll('button');
+
+    botones.forEach(boton => {
+        boton.addEventListener('click', () => {
+            const valor = boton.dataset.valor;
+
+            if (valor === 'C') {
+                // Limpiar la pantalla
+                pantalla.value = '';
+            } else if (valor === '=') {
+                try {
+                    // Evaluar la expresión matemática y mostrar el resultado
+                    // NOTA: 'eval()' puede ser peligroso en aplicaciones complejas,
+                    // pero es rápido para una calculadora simple.
+                    pantalla.value = eval(pantalla.value);
+                } catch {
+                    pantalla.value = 'Error';
+                }
+            } else {
+                // Agregar el valor del botón a la pantalla
+                // Se reemplaza 'x' por '*' para la función eval()
+                if (valor === 'x') {
+                    pantalla.value += '*';
+                } else {
+                    pantalla.value += valor;
+                }
+            }
+        });
+    });
+});
